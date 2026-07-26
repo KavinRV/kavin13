@@ -1,4 +1,4 @@
-# Kavin R V — Personal Academic Website
+# Kavin R V
 
 A simple, responsive site built with plain HTML, CSS, and a little vanilla JS. No build step — push it to GitHub and it works.
 
@@ -16,8 +16,6 @@ js/main.js                       Theme toggle & transition, edge effects, render
 css/style.css                    All styling (light = glass, dark = metal; variables up top)
 assets/cv.pdf                    Your CV (the "CV" button links here)
 ```
-
-Navigation: **About** and **Publications** live on the home page (Publications is a smooth anchor scroll); **News** opens its own page; each paper title opens its own detail page.
 
 ## Editing content — one place
 
