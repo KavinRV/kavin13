@@ -36,11 +36,13 @@
   --sans:  'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 html[data-theme="dark"]{
-  --bg:#24333D; --bg-light:#1B252C;
-  --text:#E9F1F3; --muted:#9EB5BD; --line:#34464F;
+  --bg:#2E353C; --bg-light:#20262B;
+  --text:#EDEFF0; --muted:#A6ADB5; --line:#3E454C;
   --accent:#FF5A63; --accent-2:#FF8A90; --glint:#FFD6D3;
-  --steel:#8FC0E0; --teal:#9BCEC1; --tealdeep:#7FC4B1;
-  --rosewood:#E2A9A9; --peach:#FFB6A6; --lavender:#B9A5EE; --cherry:#F0709E;
+  /* supporting palette = titanium temper spectrum (straw -> bronze -> violet -> blue) */
+  --steel:#7E9CD8; --teal:#9AA6B2; --tealdeep:#D9BE86;
+  --rosewood:#C79070; --peach:#E0B98A; --lavender:#A98CDD; --cherry:#D9BE86;
+  --heat:#FF7A45;   /* incandescent glow used by dark-mode hovers */
   --sheen:rgba(255,255,255,.32);
   --pmul:.6;
 }
@@ -50,6 +52,9 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 body{font-family:var(--sans);background:var(--bg-light);color:var(--text);line-height:1.65;
      -webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+html[data-theme="dark"] body{background-image:
+  repeating-linear-gradient(96deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.02) 1px 2px,rgba(255,255,255,0) 2px 5px),
+  radial-gradient(900px 500px at 88% 0%,rgba(226,186,120,.07),transparent 62%)}
 img{max-width:100%}
 main{position:relative;z-index:1}
 .no-anim,.no-anim *{transition:none!important}
@@ -65,7 +70,9 @@ main{position:relative;z-index:1}
 ::view-transition-old(vt-t3),::view-transition-old(vt-t4){animation-duration:.28s}
 
 html[data-vt="to-dark"]::view-transition-old(root){animation:vt-dim .75s ease both}
-@keyframes vt-dim{to{filter:brightness(.72) saturate(.9) blur(6px)}}
+@keyframes vt-dim{           /* the glass world cools and darkens into metal */
+  55% {filter:brightness(.9) sepia(.35) saturate(1.4) blur(3px)}
+  to  {filter:brightness(.72) sepia(.2) saturate(.9) blur(6px)}}
 html[data-vt="to-dark"]::view-transition-new(root){
   animation:vt-dusk .8s cubic-bezier(.3,0,.15,1) both;
   -webkit-mask-image:linear-gradient(180deg,#000 42%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 72%);
@@ -83,12 +90,16 @@ html[data-vt="to-dark"]::view-transition-new(vt-t2){animation:quench .45s .18s b
 html[data-vt="to-dark"]::view-transition-new(vt-t3){animation:quench .45s .22s both}
 html[data-vt="to-dark"]::view-transition-new(vt-t4){animation:quench .45s .18s both}
 html[data-vt="to-dark"]::view-transition-new(vt-foot){animation:quench .45s .26s both}
-@keyframes quench{
-  from{opacity:.3;filter:brightness(.7) blur(4px);transform:translateY(3px)}
+@keyframes quench{           /* metal heats, tempers through straw gold, then settles */
+  from{opacity:.3;filter:brightness(.75) blur(4px);transform:translateY(3px)}
+  45% {opacity:.9;filter:sepia(.55) saturate(1.9) brightness(1.12) blur(1px)}
+  75% {filter:sepia(.22) saturate(1.3) brightness(1.04)}
   to  {opacity:1;filter:none;transform:none}}
 
 html[data-vt="to-light"]::view-transition-old(root){animation:vt-melt .75s ease both}
-@keyframes vt-melt{to{filter:brightness(1.5) saturate(.85) blur(6px)}}
+@keyframes vt-melt{          /* the metal brightens and loses its temper into light */
+  55% {filter:brightness(1.2) saturate(1.15) blur(3px)}
+  to  {filter:brightness(1.5) saturate(.85) blur(6px)}}
 html[data-vt="to-light"]::view-transition-new(root){
   animation:vt-dawn .8s cubic-bezier(.3,0,.15,1) both;
   -webkit-mask-image:linear-gradient(180deg,#000 42%,rgba(0,0,0,.55) 55%,rgba(0,0,0,0) 72%);
@@ -106,8 +117,9 @@ html[data-vt="to-light"]::view-transition-new(vt-t2){animation:crystal .5s .20s 
 html[data-vt="to-light"]::view-transition-new(vt-t3){animation:crystal .5s .24s both}
 html[data-vt="to-light"]::view-transition-new(vt-t4){animation:crystal .5s .20s both}
 html[data-vt="to-light"]::view-transition-new(vt-foot){animation:crystal .5s .28s both}
-@keyframes crystal{
-  from{opacity:.25;filter:blur(6px) brightness(1.5);transform:scale(.985)}
+@keyframes crystal{          /* glass clears: refraction settles out of the blur */
+  from{opacity:.25;filter:blur(6px) brightness(1.5) saturate(1.35) hue-rotate(-8deg);transform:scale(.985)}
+  55% {filter:blur(1.6px) brightness(1.12) saturate(1.12) hue-rotate(4deg)}
   to  {opacity:1;filter:none;transform:none}}
 @media (prefers-reduced-motion: reduce){
   ::view-transition-new(*),::view-transition-old(*){animation:none!important}}
@@ -119,7 +131,7 @@ a{color:inherit;text-decoration:underline;text-decoration-color:var(--teal);
 a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 ::selection{background:#A5D2C2;color:#1F3A34}
-html[data-theme="dark"] ::selection{background:#2E4A54;color:#E9F1F3}
+html[data-theme="dark"] ::selection{background:#5A5240;color:#F7F2E6}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;font-weight:600}
 .serif{font-family:var(--serif)}
 .container{max-width:1150px;margin:0 auto;padding:0 1.4rem}
@@ -203,13 +215,18 @@ html[data-theme="dark"] .navbar::before{
 .band-cream{background:
   radial-gradient(700px 340px at 88% 12%,rgba(103,162,197,.16),transparent 60%),
   linear-gradient(180deg,#BDD8CE 0%,#CFDDD2 18%,var(--bg-light) 38%,#E4EBE3 100%)}
+/* Dark bands = a tempered titanium plate: brushed grain over warm neutral
+   metal, lit by temper bloom (straw gold above, violet-blue below). */
 html[data-theme="dark"] .band-mint{background:
-  radial-gradient(820px 400px at 10% -10%,rgba(103,162,197,.17),transparent 60%),
-  radial-gradient(760px 360px at 92% 6%,rgba(255,182,166,.06),transparent 55%),
-  linear-gradient(180deg,#223540 0%,#20313A 68%,#1F2E37 100%)}
+  repeating-linear-gradient(96deg,rgba(255,255,255,.028) 0 1px,rgba(0,0,0,.02) 1px 2px,rgba(255,255,255,0) 2px 5px),
+  radial-gradient(900px 420px at 12% -12%,rgba(226,186,120,.13),transparent 62%),
+  radial-gradient(780px 380px at 92% 8%,rgba(150,128,214,.10),transparent 58%),
+  linear-gradient(180deg,#333A41 0%,#2C333A 66%,#282F35 100%)}
 html[data-theme="dark"] .band-cream{background:
-  radial-gradient(700px 340px at 88% 12%,rgba(155,206,193,.08),transparent 60%),
-  linear-gradient(180deg,#1F2E37 0%,#1D2933 18%,var(--bg-light) 38%,#1E2930 100%)}
+  repeating-linear-gradient(96deg,rgba(255,255,255,.022) 0 1px,rgba(0,0,0,.02) 1px 2px,rgba(255,255,255,0) 2px 5px),
+  radial-gradient(760px 360px at 86% 14%,rgba(104,138,216,.12),transparent 60%),
+  radial-gradient(620px 300px at 8% 78%,rgba(226,186,120,.07),transparent 62%),
+  linear-gradient(180deg,#282F35 0%,#242A30 20%,var(--bg-light) 40%,#20262B 100%)}
 
 /* Drifting leaves & petals */
 .petals{position:absolute;inset:0;pointer-events:none}
@@ -470,3 +487,85 @@ html[data-theme="dark"] footer::after{
   .page-title{font-size:2rem}
   .petal{width:14px}
 }
+
+
+/* =========================================================
+   TWO WORLDS
+   LIGHT — a serene green garden seen through a glass window:
+     everything frosted, refracting, dew-bright; hovering makes
+     the glass "wet" and throws a prismatic edge.
+   DARK  — a tempered titanium plate:
+     brushed grain, temper-bloom light, leaves etched into the
+     metal; hovering heats the spot until it glows and tempers.
+   ========================================================= */
+
+/* ---- LIGHT: glass mechanics ---- */
+html:not([data-theme="dark"]) a:hover{text-shadow:0 0 14px rgba(255,255,255,.9)}
+html:not([data-theme="dark"]) .nav-links a::after{
+  background:linear-gradient(90deg,rgba(255,150,150,.5),rgba(255,255,255,.98) 35%,rgba(160,230,205,.6) 55%,rgba(150,185,255,.7));
+  background-size:200% 100%}
+html:not([data-theme="dark"]) .socials a:hover,
+html:not([data-theme="dark"]) .share a:hover{
+  text-shadow:0 0 16px rgba(255,255,255,.95),0 0 26px rgba(150,185,255,.5)}
+/* buttons: glass wets, then a prism sweeps through it */
+html:not([data-theme="dark"]) .btn-sm:hover{
+  color:var(--text);border-color:rgba(255,255,255,.98);
+  background-color:rgba(255,255,255,.72);
+  background-image:linear-gradient(100deg,rgba(255,150,150,.35) 0%,rgba(255,214,150,.4) 18%,
+    rgba(255,255,255,.95) 42%,rgba(160,230,205,.45) 62%,rgba(150,185,255,.5) 80%,rgba(200,160,255,.35) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 4px 14px rgba(120,160,190,.3)}
+/* publication rods: the glass tube lights up and disperses */
+html:not([data-theme="dark"]) .pub:hover::before{
+  box-shadow:0 0 12px rgba(255,255,255,.9),0 0 20px rgba(150,185,255,.45);
+  background:linear-gradient(180deg,rgba(255,180,170,.7),rgba(255,255,255,.95) 30%,
+    rgba(160,230,205,.7) 60%,rgba(150,185,255,.8));}
+html:not([data-theme="dark"]) .avatar-frame:hover{box-shadow:0 12px 34px rgba(44,74,68,.24),
+  inset 0 0 0 1px rgba(255,255,255,.85),0 0 26px rgba(180,215,235,.6)}
+
+/* ---- DARK: metal mechanics ---- */
+/* leaves are etched into the plate rather than floating over it */
+html[data-theme="dark"] .petal{fill:none;stroke:rgba(226,186,120,.85);stroke-width:1.4;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+html[data-theme="dark"] .petal.lav{stroke:rgba(169,140,221,.8)}
+html[data-theme="dark"] .petal.teal{stroke:rgba(154,166,178,.8)}
+html[data-theme="dark"] .petal.peach{stroke:rgba(199,144,112,.8)}
+html[data-theme="dark"]{--pmul:.85}
+
+/* hover = local heat: the metal glows, tempers, and cools back */
+html[data-theme="dark"] a:hover{color:var(--heat);text-decoration-color:var(--heat);
+  text-shadow:0 0 12px rgba(255,122,69,.45)}
+html[data-theme="dark"] .nav-links a:hover{color:var(--heat)}
+html[data-theme="dark"] .nav-links a::after{
+  background:linear-gradient(90deg,var(--heat),#FFD9A0 40%,#F7F3EA 55%,#B79BE8 78%,#7E9CD8);
+  background-size:200% 100%;box-shadow:0 0 8px rgba(255,122,69,.5)}
+html[data-theme="dark"] .socials a:hover,
+html[data-theme="dark"] .share a:hover{color:var(--heat);
+  text-shadow:0 0 14px rgba(255,122,69,.6),0 0 24px rgba(226,186,120,.35)}
+html[data-theme="dark"] .see-all:hover{color:var(--heat)}
+/* buttons: heated steel — glow at the contact edge, temper colours sweeping across */
+html[data-theme="dark"] .btn-sm:hover{
+  color:#1E2429;border-color:rgba(255,214,150,.9);
+  background-color:transparent;
+  background-image:linear-gradient(100deg,var(--heat) 0%,#FFB066 18%,#F5EFE2 42%,
+    #C9AEE8 66%,#7E9CD8 88%,var(--heat) 100%);
+  box-shadow:0 0 14px rgba(255,122,69,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+/* publication rods: the bar heats from red through straw gold to violet */
+html[data-theme="dark"] .pub:hover::before{
+  background:linear-gradient(180deg,var(--heat),#FFC07A 26%,#F7F1E4 50%,#C0A4E6 74%,#7E9CD8);
+  box-shadow:0 0 12px rgba(255,122,69,.6),0 0 22px rgba(226,186,120,.3)}
+html[data-theme="dark"] .avatar-frame:hover{
+  box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 26px rgba(226,186,120,.28)}
+html[data-theme="dark"] .news-scroll{scrollbar-color:#7C838B transparent}
+html[data-theme="dark"] .news-scroll::-webkit-scrollbar-thumb{background:#7C838B}
+html[data-theme="dark"] .pub-cite i{color:#9AA6B2}
+html[data-theme="dark"] #theme-toggle:hover{color:var(--heat)}
+html[data-theme="dark"] :focus-visible{outline-color:var(--heat)}
+
+/* shared easing so every hover feels like the same material reacting */
+.btn-sm,.pub::before,.socials a,.share a,.avatar-frame,.nav-links a{
+  transition-duration:.28s;transition-timing-function:cubic-bezier(.3,0,.2,1)}
+@media (prefers-reduced-motion: reduce){
+  html:not([data-theme="dark"]) .btn-sm:hover,
+  html[data-theme="dark"] .btn-sm:hover{animation:none}}
