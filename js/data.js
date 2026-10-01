@@ -7,7 +7,16 @@
            on the News page). html: the text, links allowed.
    PUBS  — newest first. Each entry becomes a card on the home page;
            `page` points to its detail page in publications/.
+           Optional: `summary: '...'` (one-line takeaway under the title),
+           and `icon: 'code'` on a link to choose its icon.
    ===================================================================== */
+
+/* SITE OPTIONS
+   nav: 'pill' = floating glass capsule (default)
+        'bar'  = classic full-width bar across the top                          */
+window.SITE_OPTIONS = {
+  nav: 'pill'
+};
 
 window.SITE_NEWS = [
   { date: "May 2026", html: 'Joined <strong>Dolby Laboratories</strong>, Bangalore, as a Summer Research Intern.' },

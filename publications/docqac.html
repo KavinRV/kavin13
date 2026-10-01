@@ -1,77 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion · Kavin R V</title>
   <meta name="description" content="DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion — SIGIR 2026.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23C0E1D2'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%232C4A44' font-family='Georgia,serif'>K</text></svg>">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta name="theme-color" content="#F6CEDD">
+  <script>/* theme before first paint: the saved choice, else the system setting */(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#1A1F28':'#F6CEDD')})();</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFD6E5'/><stop offset='1' stop-color='%23EE8FB6'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='67' font-size='50' font-weight='700' text-anchor='middle' fill='%233A1A2A' font-family='Arial,Helvetica,sans-serif'>K</text></svg>">
+  <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <meta name="citation_title" content="DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion">
+  <meta name="citation_author" content="Rahul Mehta">
+  <meta name="citation_author" content="Kavin R V">
+  <meta name="citation_author" content="Indrajit Pal">
+  <meta name="citation_author" content="Tushar Abhishek">
+  <meta name="citation_author" content="Pawan Goyal">
+  <meta name="citation_author" content="Manish Gupta">
+  <meta name="citation_conference_title" content="SIGIR 2026">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2604.18257">
+  <link rel="canonical" href="https://kavinrv.github.io/publications/docqac.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kavin R V">
+  <meta property="og:title" content="DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion">
+  <meta property="og:description" content="DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion — SIGIR 2026.">
+  <meta property="og:url" content="https://kavinrv.github.io/publications/docqac.html">
+  <meta property="og:image" content="https://kavinrv.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion">
+  <meta name="twitter:description" content="DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion — SIGIR 2026.">
+  <meta name="twitter:image" content="https://kavinrv.github.io/assets/og-card.png">
+  <meta name="author" content="Kavin R V">
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js" defer></script>
 </head>
-<body>
+<body data-page="paper">
+  <script>window.Site&&Site.icons()</script>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="petals fixed" aria-hidden="true">
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:94.0%;--y:55%;--s:16px;--o:0.68;--r:57deg;--d:15.7s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:1.4%;--y:32%;--s:14px;--o:0.74;--r:-5deg;--d:13.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:96.7%;--y:12%;--s:24px;--o:0.63;--r:39deg;--d:15.0s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:5.2%;--y:57%;--s:20px;--o:0.56;--r:103deg;--d:11.7s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:3.1%;--y:10%;--s:18px;--o:0.63;--r:18deg;--d:11.8s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+      </div>
 
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="../index.html"><span>Kavin R V</span></a>
+      <a class="brand" href="../index.html">Kavin R V</a>
       <nav class="nav-links" aria-label="Main">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../news.html">News</a>
-        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="../index.html#about" data-nav="about">About</a>
+        <a href="../index.html#publications" data-nav="publications">Publications</a>
+        <a href="../news.html" data-nav="news">News</a>
       </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="tt-moon"><rect width="24" height="24" fill="#fff"/><circle class="tt-cut" cx="17.2" cy="7.2" r="6.4" fill="#000"/></mask>
+          <circle class="tt-core" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#tt-moon)"/>
+          <g class="tt-rays" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M12 1.6v2.3M12 20.1v2.3M1.6 12h2.3M20.1 12h2.3M4.65 4.65l1.6 1.6M17.75 17.75l1.6 1.6M4.65 19.35l1.6-1.6M17.75 6.25l1.6-1.6"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <div class="petals page-petals" aria-hidden="true">
-    <svg class="petal teal u1" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u2" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u3" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal lav u4" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal teal u5" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u6" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u7" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal lav u8" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal teal u9" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-  </div>
+  <main class="paper">
+    <a class="crumb" href="../index.html#publications"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Publications</a>
 
-  <main class="container paper">
-    <h1 class="paper-title serif">DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion</h1>
+    <div class="pub-meta"><span class="venue" id="venue">SIGIR 2026</span><span class="paper-date">April 2026</span></div>
+    <script>window.Site&&Site.venue('venue')</script>
+    <h1 class="paper-title">DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion</h1>
     <p class="paper-authors">Rahul Mehta, <strong>Kavin R V</strong>, Indrajit Pal, Tushar Abhishek, Pawan Goyal, Manish Gupta</p>
-    <p class="paper-date">April 2026</p>
 
-    <div class="pub-links">
-      <a class="btn-sm" href="https://arxiv.org/pdf/2604.18257" target="_blank" rel="noopener">PDF</a>
-      <a class="btn-sm" href="https://arxiv.org/abs/2604.18257" target="_blank" rel="noopener">arXiv</a>
-      <a class="btn-sm" href="https://github.com/rahcode7/DocQAC" target="_blank" rel="noopener">Code</a>
-      <a class="btn-sm" href="https://bit.ly/3IGEkbH" target="_blank" rel="noopener">Dataset</a>
+    <!-- link buttons come from this paper's entry in js/data.js; these are the fallback -->
+    <div class="pub-links" id="paper-links">
+      <a class="btn" href="https://arxiv.org/pdf/2604.18257" target="_blank" rel="noopener"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-pdf"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>PDF</span></a>
+      <a class="btn" href="https://arxiv.org/abs/2604.18257" target="_blank" rel="noopener"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-paper"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>arXiv</span></a>
+      <a class="btn" href="https://github.com/rahcode7/DocQAC" target="_blank" rel="noopener"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-code"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>Code</span></a>
+      <a class="btn" href="https://bit.ly/3IGEkbH" target="_blank" rel="noopener"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-data"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>Dataset</span></a>
     </div>
+    <script>window.Site&&Site.paperLinks('paper-links')</script>
 
-    <h2>Abstract</h2>
-    <p class="abstract">
-      Query auto-completion (QAC) has been widely studied in the context of web search, yet remains
-      underexplored for in-document search, which we term DocQAC. DocQAC aims to enhance search
-      productivity within long documents by helping users craft faster, more precise queries, even for
-      complex or hard-to-spell terms. While global historical queries are available to both WebQAC and
-      DocQAC, DocQAC uniquely accesses document-specific context, including the current document's
-      content and its specific history of user query interactions. To address this setting, we propose a
-      novel adaptive trie-guided decoding framework that uses user query prefixes to softly steer
-      language models toward high-quality completions. Our approach introduces an adaptive penalty
-      mechanism with tunable hyperparameters, enabling a principled trade-off between model confidence
-      and trie-based guidance. To efficiently incorporate document context, we explore
-      retrieval-augmented generation (RAG) and lightweight contextual document signals such as titles,
-      keyphrases, and summaries. When applied to encoder-decoder models like T5 and BART, our
-      trie-guided framework outperforms strong baselines and even surpasses much larger
-      instruction-tuned models such as LLaMA-3 and Phi-3 on seen queries across both seen and unseen
-      documents. This demonstrates its practicality for real-world DocQAC deployments, where efficiency
-      and scalability are critical. We evaluate our method on a newly introduced DocQAC benchmark
-      derived from ORCAS, enriched with query-document pairs. We make both the DocQAC dataset and code
-      publicly available.
-    </p>
+    <h2 class="chip">Abstract</h2>
+    <p class="abstract">Query auto-completion (QAC) has been widely studied in the context of web search, yet remains underexplored for in-document search, which we term DocQAC. DocQAC aims to enhance search productivity within long documents by helping users craft faster, more precise queries, even for complex or hard-to-spell terms. While global historical queries are available to both WebQAC and DocQAC, DocQAC uniquely accesses document-specific context, including the current document's content and its specific history of user query interactions. To address this setting, we propose a novel adaptive trie-guided decoding framework that uses user query prefixes to softly steer language models toward high-quality completions. Our approach introduces an adaptive penalty mechanism with tunable hyperparameters, enabling a principled trade-off between model confidence and trie-based guidance. To efficiently incorporate document context, we explore retrieval-augmented generation (RAG) and lightweight contextual document signals such as titles, keyphrases, and summaries. When applied to encoder-decoder models like T5 and BART, our trie-guided framework outperforms strong baselines and even surpasses much larger instruction-tuned models such as LLaMA-3 and Phi-3 on seen queries across both seen and unseen documents. This demonstrates its practicality for real-world DocQAC deployments, where efficiency and scalability are critical. We evaluate our method on a newly introduced DocQAC benchmark derived from ORCAS, enriched with query-document pairs. We make both the DocQAC dataset and code publicly available.</p>
 
     <table class="meta">
       <tr><th>Type</th><td>Conference paper</td></tr>
@@ -80,14 +96,24 @@
     </table>
 
     <div class="share" aria-label="Share this paper">
-      <a data-share="twitter" href="#" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a data-share="facebook" href="#" aria-label="Share on Facebook"><i class="fa-brands fa-facebook"></i></a>
-      <a data-share="email" href="#" aria-label="Share by email"><i class="fa-solid fa-envelope"></i></a>
-      <a data-share="linkedin" href="#" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      <a data-share="whatsapp" href="#" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a class="btn btn-icon" data-share="twitter" href="#" aria-label="Share on X" title="Share on X"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span></a>
+      <a class="btn btn-icon" data-share="facebook" href="#" aria-label="Share on Facebook" title="Share on Facebook"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></span></a>
+      <a class="btn btn-icon" data-share="email" href="#" aria-label="Share by email" title="Share by email"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span></a>
+      <a class="btn btn-icon" data-share="linkedin" href="#" aria-label="Share on LinkedIn" title="Share on LinkedIn"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></span></a>
+      <a class="btn btn-icon" data-share="whatsapp" href="#" aria-label="Share on WhatsApp" title="Share on WhatsApp"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a>
     </div>
 
-    <h2>Related</h2>
+    <details class="bibtex">
+      <summary class="btn no-swap"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-quote"/></svg></span>BibTeX<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+      <pre>@inproceedings{mehta2026docqac,
+  title     = {DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion},
+  author    = {Mehta, Rahul and {Kavin R V} and Pal, Indrajit and Abhishek, Tushar and Goyal, Pawan and Gupta, Manish},
+  booktitle = {Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  year      = {2026}
+}</pre>
+    </details>
+
+    <h2 class="chip c3">Related</h2>
     <ul class="related-list">
       <li><a href="breaking-tokens.html">Breaking Token Into Concepts: Exploring Extreme Compression in Token Representation Via Compositional Shared Semantics</a></li>
       <li><a href="document-aware.html">Document Aware Contrastive Learning Approach for Generative Retrieval</a></li>
@@ -95,7 +121,5 @@
   </main>
 
   <footer>Kavin R V</footer>
-
-  <script src="../js/main.js"></script>
 </body>
 </html>

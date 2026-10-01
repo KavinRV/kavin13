@@ -1,196 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Kavin R V</title>
   <meta name="description" content="Kavin R V — PhD student at IIT Kharagpur working on concept-level language models, retrieval, and compact token representations.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23C0E1D2'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%232C4A44' font-family='Georgia,serif'>K</text></svg>">
-  <script>/* apply saved theme before first paint */try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta name="theme-color" content="#F6CEDD">
+  <script>/* theme before first paint: the saved choice, else the system setting */(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#1A1F28':'#F6CEDD')})();</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFD6E5'/><stop offset='1' stop-color='%23EE8FB6'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='67' font-size='50' font-weight='700' text-anchor='middle' fill='%233A1A2A' font-family='Arial,Helvetica,sans-serif'>K</text></svg>">
+  <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="canonical" href="https://kavinrv.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Kavin R V">
+  <meta property="og:title" content="Kavin R V">
+  <meta property="og:description" content="Kavin R V — PhD student at IIT Kharagpur working on concept-level language models, retrieval, and compact token representations.">
+  <meta property="og:url" content="https://kavinrv.github.io/">
+  <meta property="og:image" content="https://kavinrv.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kavin R V">
+  <meta name="twitter:description" content="Kavin R V — PhD student at IIT Kharagpur working on concept-level language models, retrieval, and compact token representations.">
+  <meta name="twitter:image" content="https://kavinrv.github.io/assets/og-card.png">
+  <meta name="author" content="Kavin R V">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Kavin R V",
+  "url": "https://kavinrv.github.io/",
+  "image": "https://kavinrv.github.io/assets/og-card.png",
+  "email": "mailto:kavinrv13@gmail.com",
+  "jobTitle": "PhD Student",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "Indian Institute of Technology Kharagpur"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Indian Institute of Science Education and Research, Bhopal"
+  },
+  "knowsAbout": [
+    "Concept-level Language Models",
+    "Token & Byte-level Representations",
+    "Generative Retrieval",
+    "Composed Image Retrieval",
+    "Diffusion Language Models",
+    "LLM-based Embeddings"
+  ],
+  "sameAs": [
+    "https://scholar.google.com/citations?user=pD0Ji8QAAAAJ&hl=en",
+    "https://github.com/KavinRV",
+    "https://www.linkedin.com/in/kavin-r-v-b5148b1ba/",
+    "https://x.com/R19163"
+  ]
+}
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js" defer></script>
 </head>
-<body class="home">
+<body data-page="home">
+  <script>window.Site&&Site.icons()</script>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 
-  <!-- ============ Sticky navigation ============ -->
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="index.html"><span>Kavin R V</span></a>
+      <a class="brand" href="index.html">Kavin R V</a>
       <nav class="nav-links" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a> <!-- scrolls down on this page -->
-        <a href="news.html">News</a>             <!-- opens the News page -->
-        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#publications" data-nav="publications">Publications</a>
+        <a href="news.html" data-nav="news">News</a>
       </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="tt-moon"><rect width="24" height="24" fill="#fff"/><circle class="tt-cut" cx="17.2" cy="7.2" r="6.4" fill="#000"/></mask>
+          <circle class="tt-core" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#tt-moon)"/>
+          <g class="tt-rays" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M12 1.6v2.3M12 20.1v2.3M1.6 12h2.3M20.1 12h2.3M4.65 4.65l1.6 1.6M17.75 17.75l1.6 1.6M4.65 19.35l1.6-1.6M17.75 6.25l1.6-1.6"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
 
   <main>
-    <!-- ============ Mint band: About + News ============ -->
-    <div class="band-mint">
-      <div class="petals" aria-hidden="true"><!-- decorative leaves; delete this div to remove them -->
-        <svg class="petal lav t1" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal t2" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t3" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal teal t4" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t5" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal teal t6" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal teal t7" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t8" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t9" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t10" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t11" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal peach t12" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav t13" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal teal t14" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t15" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal lav t16" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal t17" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t18" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav t19" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal lav t20" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal t21" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal lav t22" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal t23" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal t24" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav t25" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav t26" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
+    <div class="band band-about">
+      <div class="petals" aria-hidden="true">
+        <svg class="petal c" viewBox="0 0 24 24" style="--x:44.0%;--y:52%;--s:14px;--o:0.37;--r:-32deg;--d:11.1s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:49.6%;--y:58%;--s:12px;--o:0.31;--r:-57deg;--d:13.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal d" viewBox="0 0 24 24" style="--x:85.6%;--y:59%;--s:22px;--o:0.78;--r:87deg;--d:14.4s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:62.8%;--y:58%;--s:11px;--o:0.31;--r:-19deg;--d:13.6s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal c" viewBox="0 0 24 24" style="--x:74.9%;--y:32%;--s:12px;--o:0.38;--r:47deg;--d:10.0s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal d" viewBox="0 0 24 24" style="--x:9.1%;--y:60%;--s:20px;--o:0.78;--r:-59deg;--d:14.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:31.0%;--y:24%;--s:13px;--o:0.30;--r:-53deg;--d:12.4s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:81.4%;--y:37%;--s:14px;--o:0.74;--r:-27deg;--d:15.6s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:6.0%;--y:36%;--s:24px;--o:0.61;--r:81deg;--d:11.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal d" viewBox="0 0 24 24" style="--x:65.1%;--y:33%;--s:13px;--o:0.35;--r:-50deg;--d:10.8s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:68.2%;--y:5%;--s:14px;--o:0.42;--r:63deg;--d:11.1s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:49.3%;--y:89%;--s:12px;--o:0.36;--r:21deg;--d:12.5s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:21.2%;--y:27%;--s:13px;--o:0.45;--r:-33deg;--d:12.4s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
       </div>
       <div class="container">
-
         <section id="about" class="about-grid">
 
-          <!-- Profile (flush with the page — no card box) -->
           <aside class="profile-card">
-            <!-- Drop your photo at assets/profile.jpg (square works best).
-                 The placeholder is shown automatically until then. -->
-            <div class="avatar-frame">
-              <img class="avatar" src="assets/profile.jpg" alt="Portrait of Kavin R V"
-                   onerror="this.onerror=null;this.src='assets/profile-placeholder.svg';">
-            </div>
-            <h1 class="profile-name">Kavin R V</h1>
+            <div class="avatar-frame" aria-hidden="true"></div>
+            <h1 class="profile-name metal">Kavin R V</h1>
             <p class="affiliation">Indian Institute of Technology&nbsp;Kharagpur</p>
             <div class="socials">
-              <!-- TODO: add your LinkedIn, GitHub, and X profile URLs (the # links) -->
-              <a href="mailto:kavinrv13@gmail.com" aria-label="Email" title="Email"><i class="fa-solid fa-envelope"></i></a>
-              <a href="https://www.linkedin.com/in/kavin-r-v-b5148b1ba/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-              <a href="https://scholar.google.com/citations?user=pD0Ji8QAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>
-              <a href="https://github.com/KavinRV" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github"></i></a>
-              <a href="https://x.com/R19163" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-              <a class="cv-link" href="assets/cv.pdf" target="_blank" rel="noopener" aria-label="Curriculum Vitae" title="Curriculum Vitae">CV</a>
+              <a class="btn btn-icon" href="mailto:kavinrv13@gmail.com" aria-label="Email" title="Email"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span></a>
+              <a class="btn btn-icon" href="https://www.linkedin.com/in/kavin-r-v-b5148b1ba/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></span></a>
+              <a class="btn btn-icon" href="https://scholar.google.com/citations?user=pD0Ji8QAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-scholar"/></svg></span></a>
+              <a class="btn btn-icon" href="https://github.com/KavinRV" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg></span></a>
+              <a class="btn btn-icon" href="https://x.com/R19163" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span></a>
+              <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener" title="Curriculum vitae"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-download"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>CV</span></a>
             </div>
           </aside>
 
-          <!-- About text, interests, education, experience, news -->
           <div class="about-content">
-            <h2 class="section-title">About</h2>
-            <p class="bio">
-              I am a PhD student in Computer Science and Engineering at IIT Kharagpur, advised by
-              Prof.&nbsp;Pawan Goyal. I am working on alternatives to conventional token-level language 
-              modelling. My research explores concept- and byte-level representations that generalize 
-              more naturally across languages and modalities. In parallel, I study how computational models 
-              can understand art beyond its surface-level content, including its meaning, emotional impact, 
-              and creative intent. More broadly, I am interested in the relationships between concepts, 
-              geometry, and creativity, and in how these connections can lead to richer and more 
-              human-centred representations of information.
-
-            </p>
+            <h2 class="section-title chip metal">About</h2>
+            <p class="bio">I am a PhD student in Computer Science and Engineering at IIT Kharagpur, advised by Prof.&nbsp;Pawan Goyal. I am working on alternatives to conventional token-level language modelling. My research explores concept- and byte-level representations that generalize more naturally across languages and modalities. In parallel, I study how computational models can understand art beyond its surface-level content, including its meaning, emotional impact, and creative intent. More broadly, I am interested in the relationships between concepts, geometry, and creativity, and in how these connections can lead to richer and more human-centred representations of information.</p>
 
             <div class="info-grid">
               <div>
-                <h3>Interests</h3>
+                <h3 class="sub">Interests</h3>
                 <ul class="interests">
-                  <li>Concept-level Language Models</li>
-                  <li>Token &amp; Byte-level Representations</li>
-                  <li>Generative Retrieval</li>
-                  <li>Composed Image Retrieval</li>
-                  <li>Diffusion Language Models</li>
-                  <li>LLM-based Embeddings</li>
+                  <li>Concept-level Language Models</li><li>Token &amp; Byte-level Representations</li><li>Generative Retrieval</li><li>Composed Image Retrieval</li><li>Diffusion Language Models</li><li>LLM-based Embeddings</li>
                 </ul>
               </div>
               <div>
-                <h3>Education</h3>
-                <ul class="edu">
-                  <li><i class="fa-solid fa-graduation-cap"></i>
-                    <span>Ph.D. in Computer Science &amp; Engineering, 2025 &ndash; Present
-                      <span class="school">IIT Kharagpur &middot; Advisor: Prof. Pawan Goyal</span></span>
-                  </li>
-                  <li><i class="fa-solid fa-graduation-cap"></i>
-                    <span>BS-MS in Data Science &amp; Engineering, 2019 &ndash; 2024
-                      <span class="school">IISER Bhopal </span></span>
-                  </li>
+                <h3 class="sub">Education</h3>
+                <ul class="entries">
+                  <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-grad"/></svg></span><div><span class="role">Ph.D. in Computer Science &amp; Engineering</span><span class="when">2025 &ndash; Present</span><span class="org">IIT Kharagpur, Advisor: Prof. Pawan Goyal</span></div></li>
+                  <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-grad"/></svg></span><div><span class="role">BS-MS in Data Science &amp; Engineering</span><span class="when">2019 &ndash; 2024</span><span class="org">IISER Bhopal</span></div></li>
                 </ul>
               </div>
             </div>
 
             <div class="exp-block">
-              <h3>Experience</h3>
-              <ul class="edu">
-                <li><i class="fa-solid fa-briefcase"></i>
-                  <span>Summer Research Intern, May 2026 &ndash; Aug 2026
-                    <span class="school">Dolby Laboratories &middot; Bangalore</span></span>
-                </li>
-                <li><i class="fa-solid fa-briefcase"></i>
-                  <span>Senior Project Officer (Research), May 2024 &ndash; Jul 2025
-                    <span class="school">IIT Kharagpur &middot; with Prof. Pawan Goyal</span></span>
-                </li>
-                <li><i class="fa-solid fa-briefcase"></i>
-                  <span>Research Intern, May 2023 &ndash; Apr 2024
-                    <span class="school">IIT Hyderabad &middot; with Prof. Maunendra Sankar Desarkar</span></span>
-                </li>
+              <h3 class="sub">Experience</h3>
+              <ul class="entries">
+                  <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg></span><div><span class="role">Summer Research Intern</span><span class="when">May 2026 &ndash; Aug 2026</span><span class="org">Dolby Laboratories, Bangalore</span></div></li>
+                  <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg></span><div><span class="role">Senior Project Officer (Research)</span><span class="when">May 2024 &ndash; Jul 2025</span><span class="org">IIT Kharagpur, with Prof. Pawan Goyal</span></div></li>
+                  <li><span class="tile"><svg class="ic" aria-hidden="true"><use href="#i-work"/></svg></span><div><span class="role">Research Intern</span><span class="when">May 2023 &ndash; Apr 2024</span><span class="org">IIT Hyderabad, with Prof. Maunendra Sankar Desarkar</span></div></li>
               </ul>
             </div>
 
-            <!-- ============ News: scrolls within itself, flush with the page ============ -->
             <div class="news-box">
               <div class="news-head">
-                <h2>News</h2>
-                <a class="see-all" href="news.html">View all &rarr;</a>
+                <h2 class="chip c2 metal">News</h2>
+                <a class="see-all" href="news.html">View all</a>
               </div>
-              <div class="news-scroll" id="news-list" tabindex="0">
-                <!-- Rendered from js/data.js — edit news there once for both pages. -->
-              </div>
+              <!-- news comes from js/data.js (one list for this box and news.html) -->
+              <div class="news-scroll" id="news-list" tabindex="0" role="region" aria-label="Recent news"></div>
+              <script>window.Site&&Site.news('news-list')</script>
             </div>
           </div>
         </section>
       </div>
     </div>
 
-    <!-- ============ Lighter band: Publications (nav link scrolls here) ============ -->
-    <div class="band-cream">
+    <div class="band band-pubs">
       <div class="petals" aria-hidden="true">
-        <svg class="petal lav c1" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal c2" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal c3" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal c4" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav c5" viewBox="0 0 24 24"><path d="M12 1C17 8 17 15 12 23 7 15 7 8 12 1Z"/></svg>
-        <svg class="petal lav c6" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal c7" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav c8" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav c9" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav c10" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal lav c11" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal c12" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-        <svg class="petal c13" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:88.9%;--y:86%;--s:14px;--o:0.50;--r:17deg;--d:13.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:13.4%;--y:21%;--s:20px;--o:0.50;--r:-74deg;--d:10.6s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal c" viewBox="0 0 24 24" style="--x:94.2%;--y:47%;--s:14px;--o:0.64;--r:11deg;--d:14.6s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:20.5%;--y:7%;--s:13px;--o:0.40;--r:108deg;--d:12.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:73.2%;--y:36%;--s:13px;--o:0.40;--r:-59deg;--d:14.9s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:17.9%;--y:46%;--s:20px;--o:0.69;--r:-35deg;--d:13.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:65.0%;--y:49%;--s:11px;--o:0.31;--r:65deg;--d:11.7s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
       </div>
       <div class="container">
         <section id="publications" class="pub-section">
-          <h2 class="pub-heading serif">Publications</h2>
-          <div class="pub-list" id="pub-list">
-            <!-- Rendered from js/data.js — add a publication there
-                 (and copy a detail page in /publications for its own page). -->
-          </div>
+          <div class="pub-heading-wrap"><h2 class="pub-heading chip c3 metal">Publications</h2></div>
+          <!-- publications come from js/data.js -->
+          <div class="pub-list" id="pub-list"></div>
+          <script>window.Site&&Site.pubs('pub-list')</script>
         </section>
       </div>
     </div>
   </main>
 
   <footer>Kavin R V</footer>
-
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
 </body>
 </html>

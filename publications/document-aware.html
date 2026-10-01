@@ -1,70 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Document Aware Contrastive Learning Approach for Generative Retrieval · Kavin R V</title>
   <meta name="description" content="Document Aware Contrastive Learning Approach for Generative Retrieval — GenIR Workshop @ SIGIR 2024.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23C0E1D2'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%232C4A44' font-family='Georgia,serif'>K</text></svg>">
-  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <meta name="theme-color" content="#F6CEDD">
+  <script>/* theme before first paint: the saved choice, else the system setting */(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#1A1F28':'#F6CEDD')})();</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FFD6E5'/><stop offset='1' stop-color='%23EE8FB6'/></linearGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)'/><text x='50' y='67' font-size='50' font-weight='700' text-anchor='middle' fill='%233A1A2A' font-family='Arial,Helvetica,sans-serif'>K</text></svg>">
+  <link rel="preload" href="../assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <meta name="citation_title" content="Document Aware Contrastive Learning Approach for Generative Retrieval">
+  <meta name="citation_author" content="Kavin R V">
+  <meta name="citation_author" content="Maunendra Sankar Desarkar">
+  <meta name="citation_conference_title" content="GenIR Workshop @ SIGIR 2024">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=P04rZjcgF7">
+  <link rel="canonical" href="https://kavinrv.github.io/publications/document-aware.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kavin R V">
+  <meta property="og:title" content="Document Aware Contrastive Learning Approach for Generative Retrieval">
+  <meta property="og:description" content="Document Aware Contrastive Learning Approach for Generative Retrieval — GenIR Workshop @ SIGIR 2024.">
+  <meta property="og:url" content="https://kavinrv.github.io/publications/document-aware.html">
+  <meta property="og:image" content="https://kavinrv.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Document Aware Contrastive Learning Approach for Generative Retrieval">
+  <meta name="twitter:description" content="Document Aware Contrastive Learning Approach for Generative Retrieval — GenIR Workshop @ SIGIR 2024.">
+  <meta name="twitter:image" content="https://kavinrv.github.io/assets/og-card.png">
+  <meta name="author" content="Kavin R V">
+  <script src="../js/data.js"></script>
+  <script src="../js/render.js"></script>
+  <script src="../js/main.js" defer></script>
 </head>
-<body>
+<body data-page="paper">
+  <script>window.Site&&Site.icons()</script>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="petals fixed" aria-hidden="true">
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:92.7%;--y:52%;--s:20px;--o:0.75;--r:-24deg;--d:12.7s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:93.9%;--y:82%;--s:16px;--o:0.70;--r:60deg;--d:12.7s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal a" viewBox="0 0 24 24" style="--x:3.0%;--y:29%;--s:20px;--o:0.58;--r:85deg;--d:11.6s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal b" viewBox="0 0 24 24" style="--x:3.6%;--y:81%;--s:20px;--o:0.69;--r:-80deg;--d:11.4s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+        <svg class="petal d" viewBox="0 0 24 24" style="--x:6.4%;--y:67%;--s:16px;--o:0.61;--r:-74deg;--d:14.2s"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
+      </div>
 
   <header class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="../index.html"><span>Kavin R V</span></a>
+      <a class="brand" href="../index.html">Kavin R V</a>
       <nav class="nav-links" aria-label="Main">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#publications">Publications</a>
-        <a href="../news.html">News</a>
-        <button id="theme-toggle" type="button" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+        <a href="../index.html#about" data-nav="about">About</a>
+        <a href="../index.html#publications" data-nav="publications">Publications</a>
+        <a href="../news.html" data-nav="news">News</a>
       </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="tt-moon"><rect width="24" height="24" fill="#fff"/><circle class="tt-cut" cx="17.2" cy="7.2" r="6.4" fill="#000"/></mask>
+          <circle class="tt-core" cx="12" cy="12" r="8.2" fill="currentColor" mask="url(#tt-moon)"/>
+          <g class="tt-rays" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M12 1.6v2.3M12 20.1v2.3M1.6 12h2.3M20.1 12h2.3M4.65 4.65l1.6 1.6M17.75 17.75l1.6 1.6M4.65 19.35l1.6-1.6M17.75 6.25l1.6-1.6"/>
+          </g>
+        </svg>
+      </button>
     </div>
   </header>
 
-  <div class="petals page-petals" aria-hidden="true">
-    <svg class="petal teal u1" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u2" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u3" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal lav u4" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal teal u5" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u6" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal u7" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal lav u8" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-    <svg class="petal teal u9" viewBox="0 0 24 24"><path d="M20 4C20 13 13 20 4 20 4 11 11 4 20 4Z"/></svg>
-  </div>
+  <main class="paper">
+    <a class="crumb" href="../index.html#publications"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>Publications</a>
 
-  <main class="container paper">
-    <h1 class="paper-title serif">Document Aware Contrastive Learning Approach for Generative Retrieval</h1>
+    <div class="pub-meta"><span class="venue" id="venue">GenIR Workshop @ SIGIR 2024</span><span class="paper-date">July 2024</span></div>
+    <script>window.Site&&Site.venue('venue')</script>
+    <h1 class="paper-title">Document Aware Contrastive Learning Approach for Generative Retrieval</h1>
     <p class="paper-authors"><strong>Kavin R V</strong>, Maunendra Sankar Desarkar</p>
-    <p class="paper-date">July 2024</p>
 
-    <div class="pub-links">
-      <a class="btn-sm" href="https://openreview.net/pdf?id=P04rZjcgF7" target="_blank" rel="noopener">PDF</a>
-      <a class="btn-sm" href="https://openreview.net/forum?id=P04rZjcgF7" target="_blank" rel="noopener">OpenReview</a>
+    <!-- link buttons come from this paper's entry in js/data.js; these are the fallback -->
+    <div class="pub-links" id="paper-links">
+      <a class="btn" href="https://openreview.net/pdf?id=P04rZjcgF7" target="_blank" rel="noopener"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-pdf"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>PDF</span></a>
+      <a class="btn" href="https://openreview.net/forum?id=P04rZjcgF7" target="_blank" rel="noopener"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-review"/></svg><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></span>OpenReview</span></a>
     </div>
+    <script>window.Site&&Site.paperLinks('paper-links')</script>
 
-    <h2>Abstract</h2>
-    <p class="abstract">
-      The field of neural retrieval models has seen significant advancements with the rise of dense
-      retrieval techniques, where documents are indexed based on embeddings from neural networks,
-      particularly transformer-based models. Generative retrieval, a newer paradigm, employs
-      sequence-to-sequence models to generate unique identifier strings for passages, providing an
-      alternative approach to retrieval. However, these generative models primarily focus on learning
-      the mappings between the queries and the identifiers, which may limit their ability to fully learn
-      the relationship between queries and passages. This work introduces a novel method inspired by
-      dense retrieval to enhance the learning of context-aware representations, thereby fostering a
-      deeper understanding of the relationship between queries and documents. Additionally, a
-      curriculum-based learning strategy is proposed to optimize contrastive losses effectively.
-      Extensive experiments were conducted using the publicly available Natural Questions dataset to
-      evaluate the proposed approach. The results demonstrate modest improvements in performance across
-      all metrics, highlighting the robustness of the method.
-    </p>
+    <h2 class="chip">Abstract</h2>
+    <p class="abstract">The field of neural retrieval models has seen significant advancements with the rise of dense retrieval techniques, where documents are indexed based on embeddings from neural networks, particularly transformer-based models. Generative retrieval, a newer paradigm, employs sequence-to-sequence models to generate unique identifier strings for passages, providing an alternative approach to retrieval. However, these generative models primarily focus on learning the mappings between the queries and the identifiers, which may limit their ability to fully learn the relationship between queries and passages. This work introduces a novel method inspired by dense retrieval to enhance the learning of context-aware representations, thereby fostering a deeper understanding of the relationship between queries and documents. Additionally, a curriculum-based learning strategy is proposed to optimize contrastive losses effectively. Extensive experiments were conducted using the publicly available Natural Questions dataset to evaluate the proposed approach. The results demonstrate modest improvements in performance across all metrics, highlighting the robustness of the method.</p>
 
     <table class="meta">
       <tr><th>Type</th><td>Workshop paper</td></tr>
@@ -72,14 +89,24 @@
     </table>
 
     <div class="share" aria-label="Share this paper">
-      <a data-share="twitter" href="#" aria-label="Share on X"><i class="fa-brands fa-x-twitter"></i></a>
-      <a data-share="facebook" href="#" aria-label="Share on Facebook"><i class="fa-brands fa-facebook"></i></a>
-      <a data-share="email" href="#" aria-label="Share by email"><i class="fa-solid fa-envelope"></i></a>
-      <a data-share="linkedin" href="#" aria-label="Share on LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      <a data-share="whatsapp" href="#" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a class="btn btn-icon" data-share="twitter" href="#" aria-label="Share on X" title="Share on X"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span></a>
+      <a class="btn btn-icon" data-share="facebook" href="#" aria-label="Share on Facebook" title="Share on Facebook"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></span></a>
+      <a class="btn btn-icon" data-share="email" href="#" aria-label="Share by email" title="Share by email"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span></a>
+      <a class="btn btn-icon" data-share="linkedin" href="#" aria-label="Share on LinkedIn" title="Share on LinkedIn"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></span></a>
+      <a class="btn btn-icon" data-share="whatsapp" href="#" aria-label="Share on WhatsApp" title="Share on WhatsApp"><span class="btn-label"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span></a>
     </div>
 
-    <h2>Related</h2>
+    <details class="bibtex">
+      <summary class="btn no-swap"><span class="btn-label"><span class="ico"><svg class="ic main" aria-hidden="true"><use href="#i-quote"/></svg></span>BibTeX<svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+      <pre>@inproceedings{kavin2024document,
+  title     = {Document Aware Contrastive Learning Approach for Generative Retrieval},
+  author    = {{Kavin R V} and Desarkar, Maunendra Sankar},
+  booktitle = {The Second Workshop on Generative Information Retrieval (GenIR @ SIGIR 2024)},
+  year      = {2024}
+}</pre>
+    </details>
+
+    <h2 class="chip c3">Related</h2>
     <ul class="related-list">
       <li><a href="docqac.html">DocQAC: Adaptive Trie-Guided Decoding for Effective In-Document Query Auto-Completion</a></li>
       <li><a href="breaking-tokens.html">Breaking Token Into Concepts: Exploring Extreme Compression in Token Representation Via Compositional Shared Semantics</a></li>
@@ -87,7 +114,5 @@
   </main>
 
   <footer>Kavin R V</footer>
-
-  <script src="../js/main.js"></script>
 </body>
 </html>
